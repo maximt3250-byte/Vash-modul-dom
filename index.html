@@ -1,0 +1,386 @@
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="Северный шаг — заводские домокомплекты для самостоятельной сборки. Три проекта от 40 до 80 м², карты сборки и расчёт доставки по России.">
+  <title>Северный шаг — домокомплекты для самостоятельной сборки</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper: #f7f6f0;
+      --ink: #202e29;
+      --muted: #54645c;
+      --line: #cbd1c6;
+      --forest: #274a3a;
+      --wood: #edd6b8;
+    }
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif }
+    h1,h2,h3,p { margin: 0 }
+    button,input,select { font: inherit }
+    button,summary,select { cursor: pointer }
+    a { color: inherit }
+    :focus-visible { outline: 3px solid #a06625; outline-offset: 3px }
+    .wrap { width: min(1200px, 92%); margin-inline: auto }
+    .bar { position: fixed; inset: 0 0 auto; z-index: 20; background: #f7f6f0f5; backdrop-filter: blur(14px); border-bottom: 1px solid var(--line) }
+    .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.2rem; font-weight: 750; letter-spacing: -.045em; text-decoration: none; line-height: 1.1 }
+    .brand svg { width: 32px; flex: none }
+    .navlinks a { text-decoration: none; font-size: .92rem }
+    .navlinks a:hover, footer a:hover { text-decoration: underline }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .8rem 1.15rem; border-radius: 8px; font-weight: 650; text-decoration: none; line-height: 1.4; transition: background .18s }
+    .primary { color: white; background: var(--forest) }
+    .primary:hover { background: #173926 }
+    .outline { border: 1px solid #99a89a; background: transparent }
+    .outline:hover { background: #e8ebe2 }
+    .eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; color: var(--muted) }
+    h1,h2,h3 { line-height: 1.08; letter-spacing: -.045em }
+    h1 { font-size: clamp(2.7rem, 5vw, 4.8rem); font-weight: 600 }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.65rem); font-weight: 600 }
+    h3 { font-size: 1.4rem; font-weight: 650 }
+    .muted { color: var(--muted) }
+    .hero-image { position: relative; min-height: 350px; overflow: hidden; border-radius: 18px; background: #cad4c7 }
+    .hero-image img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+    .photo-tag { position: absolute; left: 16px; bottom: 16px; background: #f7f6f0f2; border-radius: 6px; padding: .55rem .85rem; font-size: .8rem }
+    .panel { border: 1px solid var(--line); border-radius: 16px; background: #fffefa }
+    .kit { padding: clamp(1.3rem,3vw,2.25rem) }
+    .kit ul { margin-top: 1rem; list-style: none; padding: 0 }
+    .kit li { padding: .4rem 0; border-bottom: 1px solid #566a5429 }
+    .kit li::before { content: "—"; margin-right: .65rem; color: var(--muted) }
+    .catalog { background: #e9ede5; border-block: 1px solid var(--line) }
+    .project { overflow: hidden; display: flex; flex-direction: column }
+    .viewbar { display: flex; padding: .65rem; gap: .3rem }
+    .viewbar button { padding: .45rem .6rem; border-radius: 6px; font-size: .85rem; flex: auto }
+    .viewbar button[aria-pressed="true"] { background: var(--forest); color: white }
+    .visual { aspect-ratio: 1.6; background: #f1f0e8; border-block: 1px solid var(--line) }
+    .visual img,.visual svg { width: 100%; height: 100%; object-fit: cover }
+    .spec { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1rem }
+    .spec span { padding: .23rem .55rem; font-size: .84rem; border: 1px solid var(--line); border-radius: 5px }
+    .price { font-size: 1.55rem; letter-spacing: -.04em; font-weight: 650 }
+    .term { padding: 1.35rem }
+    .term h3 { margin: .6rem 0; font-size: 1.2rem }
+    details { border-bottom: 1px solid var(--line) }
+    summary { padding: 1rem 2rem 1rem 0; position: relative; font-weight: 650; list-style: none }
+    summary::-webkit-details-marker { display: none }
+    summary::after { content: "+"; position: absolute; right: .25rem }
+    details[open] summary::after { content: "−" }
+    details p { padding-bottom: 1.2rem; color: var(--muted) }
+    dialog { width: min(520px, calc(100% - 2rem)); max-height: 90dvh; overflow: auto; border: 1px solid var(--line); border-radius: 16px; margin: auto; padding: clamp(1.2rem,4vw,2rem); background: var(--paper); color: var(--ink); box-shadow: 0 20px 80px #14201c38 }
+    dialog::backdrop { background: #14201cc4 }
+    dialog h2 { font-size: 2rem }
+    .close { flex: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; font-size: 1.35rem; line-height: 1 }
+    .field { display: block; font-size: .9rem; font-weight: 600 }
+    .field input,.field select { display: block; width: 100%; margin-top: .25rem; border: 1px solid #aab5a9; border-radius: 7px; padding: .65rem .75rem; background: white; color: var(--ink); font-weight: 400 }
+    footer { background: #23382e; color: #f3f4ed }
+    footer .eyebrow { color: #c5d5c5 }
+    [hidden] { display: none !important }
+    @media(max-width: 767px) {
+      .hero-image { min-height: 265px }
+      .brand { max-width: 130px; font-size: 1.05rem }
+      .bar .btn { font-size: .83rem; padding: .7rem .8rem }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto }
+      * { transition: none !important }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap flex items-center justify-between gap-2 py-3">
+      <a class="brand" href="#about" aria-label="Северный шаг — к началу страницы">
+        <svg viewBox="0 0 36 38" aria-hidden="true" fill="none" stroke="#274a3a" stroke-width="3">
+          <path d="M2 20 18 5l16 15M6 18v15h24V18M12 33V21l6-6 6 6v12"/>
+        </svg>
+        Северный шаг
+      </a>
+      <nav class="navlinks hidden lg:flex items-center gap-6" aria-label="Основная навигация">
+        <a href="#about">О проектах</a><a href="#catalog">Каталог</a>
+        <a href="#delivery">Доставка и условия</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn primary" data-order>Заказать расчёт</button>
+        <button id="menu-toggle" class="btn outline lg:hidden !px-2" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" hidden class="navlinks wrap pb-4 grid gap-2 lg:!hidden" aria-label="Мобильная навигация">
+      <a href="#about">О проектах</a><a href="#catalog">Каталог</a>
+      <a href="#delivery">Доставка и условия</a><a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="wrap pt-28 md:pt-32 pb-16">
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div class="self-center">
+          <p class="eyebrow mb-5">О проектах &nbsp; / &nbsp; Заводской распил</p>
+          <h1>Модульный дом для жизни круглый год. Соберите сами.</h1>
+          <p class="muted mt-5 text-lg">На заводе раскраиваем доску камерной сушки на станках по карте проекта. Точная геометрия запилов, номер на каждой детали и подробная схема помогают собрать каркас как конструктор.</p>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <button class="btn primary" data-order>Заказать расчёт</button>
+            <a class="btn outline" href="#catalog">В каталог ↓</a>
+          </div>
+        </div>
+        <figure class="hero-image">
+          <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85" alt="Современный загородный дом среди деревьев" fetchpriority="high">
+          <figcaption class="photo-tag">Серия для ПМЖ &nbsp; · &nbsp; 40 / 60 / 80 м²</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 mt-10">
+        <article class="panel kit" style="background:#e6ecdf">
+          <p class="eyebrow mb-3">01 / Поставка</p>
+          <h3>Что входит в домокомплект</h3>
+          <ul><li>Силовой каркас с заводскими запилами</li><li>Маркировка каждой детали по ведомости</li><li>Базовый крепёж по спецификации</li><li>Пошаговая инструкция и карты сборки</li></ul>
+          <button id="map-open" class="btn outline mt-5">Посмотреть пример карты сборки</button>
+        </article>
+        <article class="panel kit">
+          <p class="eyebrow mb-3">02 / На участке</p>
+          <h3>Что докупается отдельно</h3>
+          <ul><li>Фундамент под условия участка</li><li>Утеплитель, мембраны и окна</li><li>Кровельное покрытие и доборные элементы</li><li>Отделка, отопление и другие инженерные системы</li></ul>
+          <p class="muted text-sm mt-5">Это комплект деталей каркаса, а не готовый утеплённый дом.</p>
+        </article>
+      </div>
+    </section>
+
+    <dialog id="map-dialog" aria-labelledby="map-title">
+      <div class="flex items-start justify-between gap-3">
+        <div><p class="eyebrow mb-2">Карта сборки / Лист 01</p><h2 id="map-title">Узел стены</h2></div>
+        <button class="close" data-close aria-label="Закрыть карту">×</button>
+      </div>
+      <svg viewBox="0 0 360 185" class="w-full my-5 rounded-lg" role="img" aria-label="Стойка 02 опирается на обвязку 01 и соединяется с ней уголком 03">
+        <rect width="360" height="185" fill="#e8ede4"/>
+        <g fill="#dfbc8c" stroke="#69523a" stroke-width="2">
+          <rect x="48" y="120" width="252" height="36"/><rect x="140" y="22" width="36" height="98"/>
+          <path d="M178 96h5v18h22v5h-27z" fill="#768278"/>
+        </g>
+        <g stroke="#344c3c" fill="none"><path d="M88 137H42"/><path d="M158 56h68"/><path d="m198 114 37-24"/></g>
+        <g font-size="15" fill="#25392c" font-weight="700"><text x="18" y="142">01</text><text x="231" y="61">02</text><text x="238" y="91">03</text></g>
+      </svg>
+      <table class="w-full text-left text-sm">
+        <caption class="text-left font-bold mb-2">Демо-спецификация узла</caption>
+        <thead><tr class="border-b"><th>№</th><th>Деталь</th><th>Кол-во</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>Нижняя обвязка</td><td>1 шт.</td></tr>
+          <tr><td>02</td><td>Стойка стены</td><td>1 шт.</td></tr>
+          <tr><td>03</td><td>Монтажный уголок</td><td>1 шт.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted text-sm mt-4">Условная иллюстрация, не монтажный чертёж. Размеры и крепёж указываются в рабочей документации проекта.</p>
+    </dialog>
+
+    <section id="catalog" class="catalog py-16">
+      <div class="wrap">
+        <p class="eyebrow mb-3">Каталог / Серия «Шаг»</p>
+        <h2>Три размера дома</h2>
+        <p class="muted mt-3 max-w-2xl">Сравните планировки и выберите основу. Цены ориентировочные, за комплект распила без доставки. Фото иллюстрируют стиль фасада.</p>
+        <div id="projects" class="grid lg:grid-cols-3 gap-5 mt-8"></div>
+      </div>
+    </section>
+
+    <section id="delivery" class="wrap py-16">
+      <p class="eyebrow mb-3">От производства до участка</p>
+      <h2>Доставка и условия</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+        <article class="panel term"><p class="eyebrow">01 / Защита</p><h3>Упаковка</h3><p class="muted">Детали группируем по этапам сборки, стягиваем в пачки на прокладках и укрываем от осадков. На торце — номер пачки.</p></article>
+        <article class="panel term"><p class="eyebrow">02 / Логистика</p><h3>Доставка по РФ</h3><p class="muted">Отправляем манипулятором или фурой. До договора проверяем маршрут, место разгрузки и отдельно рассчитываем рейс.</p></article>
+        <article class="panel term"><p class="eyebrow">03 / Календарь</p><h3>Изготовление</h3><p class="muted">Ориентир — 3–5 недель после согласования чертежей. Точную дату отгрузки фиксируем с учётом очереди производства.</p></article>
+        <article class="panel term"><p class="eyebrow">04 / Расчёты</p><h3>Оплата по договору</h3><p class="muted">В договоре указываем состав, стоимость и график платежей. Оплата по реквизитам; сайт не принимает деньги и данные карт.</p></article>
+        <article class="panel term"><p class="eyebrow">05 / Контроль</p><h3>Гарантия на геометрию</h3><p class="muted">Сверяем детали с рабочими чертежами. При отклонении от согласованных допусков организуем замену по условиям договора.</p></article>
+      </div>
+      <aside class="kit rounded-2xl mt-5" style="background:var(--wood)">
+        <h3>Что нужно для сборки и приёмки</h3>
+        <p class="mt-3">Подготовьте ровную сухую площадку, подкладки для пачек и бригаду из 2–3 человек. Из инструмента понадобятся шуруповёрт, циркулярка или торцовка, уровень, рулетка и средства защиты.</p>
+        <p class="mt-2">Для разгрузки пачек нужен манипулятор либо отдельный кран при доставке фурой. Для тяжёлых элементов способ подъёма определяют по проекту. Заранее проверьте несущую способность дороги, ширину ворот, место для разворота и отсутствие проводов в зоне работы стрелы.</p>
+      </aside>
+      <div class="grid md:grid-cols-[1fr_2fr] gap-6 mt-14">
+        <div><p class="eyebrow mb-3">FAQ</p><h3 class="text-3xl">Частые вопросы</h3></div>
+        <div>
+          <details name="faq"><summary>Подойдёт ли конструктив для зимы?</summary><p>Каркас служит основой круглогодичного дома. Для конкретного региона проверяют снеговые и ветровые нагрузки, рассчитывают утепление, вентиляцию и отопление. Утеплитель в комплект не входит.</p></details>
+          <details name="faq"><summary>Что делать при повреждении детали в дороге?</summary><p>Сфотографируйте упаковку, повреждение и маркировку, укажите замечание в акте приёмки и сообщите менеджеру. Не устанавливайте повреждённую деталь до согласования замены.</p></details>
+          <details name="faq"><summary>Нужен ли проект для регистрации дома?</summary><p>Рабочие чертежи комплекта не заменяют технический план. До начала работ уточните порядок оформления для вашего участка в местной администрации и у кадастрового инженера.</p></details>
+          <details name="faq"><summary>Можно ли изменить расположение окон?</summary><p>Да, до запуска в распил. Конструктор проверит новые проёмы и нагрузки, затем согласует обновлённые чертежи и стоимость. Самостоятельно менять несущие элементы не следует.</p></details>
+          <details name="faq"><summary>Сколько времени занимает сборка коробки?</summary><p>При готовом основании и организованной разгрузке ориентир для каркаса — 1–3 недели. Срок зависит от площади, погоды и опыта бригады; кровля, утепление и отделка считаются отдельно.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="order-dialog" aria-labelledby="order-title">
+    <div class="flex items-start justify-between gap-3">
+      <div><p class="eyebrow mb-2">Заявка / Без онлайн-оплаты</p><h2 id="order-title">Заказать расчёт</h2></div>
+      <button class="close" data-close aria-label="Закрыть форму">×</button>
+    </div>
+    <form id="order-form" class="grid gap-3 mt-5">
+      <p class="muted text-sm">Демо-форма: данные проверяются только в вашем браузере и не отправляются менеджеру.</p>
+      <label class="field">Проект
+        <select name="project" required>
+          <option value="40">Дом 40 м² для ПМЖ</option>
+          <option value="60">Дом 60 м² для ПМЖ</option>
+          <option value="80">Дом 80 м² для ПМЖ</option>
+        </select>
+      </label>
+      <label class="field">Ваше имя<input required name="client" autocomplete="given-name" maxlength="80" placeholder="Анна"></label>
+      <label class="field">Номер телефона<input required type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="+7 (999) 123-45-67"></label>
+      <label class="field">Населённый пункт<input required name="city" autocomplete="address-level2" maxlength="120" placeholder="Например, Кострома"></label>
+      <div class="flex gap-2 items-start text-sm mt-1">
+        <input required id="consent" type="checkbox" class="mt-1" style="accent-color:var(--forest)">
+        <label for="consent">Согласен на обработку персональных данных в соответствии с 152-ФЗ и <a href="#privacy" id="privacy-link" class="underline">политикой конфиденциальности</a>.</label>
+      </div>
+      <p hidden id="privacy" class="muted text-sm">Демо-раздел политики. В этой версии персональные данные не сохраняются и не передаются. Перед запуском здесь будет размещена политика оператора.</p>
+      <button type="submit" class="btn primary mt-2">Отправить заявку</button>
+    </form>
+    <div id="success" hidden class="panel p-5 mt-5" role="status" tabindex="-1">
+      <h3>Заявка принята в демо-режиме</h3>
+      <p id="result" class="mt-3"></p><p class="muted text-sm mt-2">Данные не отправлены. Спасибо за интерес к проекту!</p>
+      <button class="btn outline mt-4" data-close>Готово</button>
+    </div>
+  </dialog>
+
+  <footer id="contacts" class="py-14">
+    <div class="wrap">
+      <p class="eyebrow mb-3">Северный шаг / Контакты</p>
+      <h2>Обсудим ваш дом</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-8">
+        <div><p class="eyebrow mb-2">Телефон и почта</p>
+          <a class="text-xl" href="tel:+70000000000">+7 (000) 000-00-00</a><br>
+          <a href="mailto:dom@example.com">dom@example.com</a></div>
+        <div><p class="eyebrow mb-2">Мессенджеры</p>
+          <p>Telegram: @sever_shag_demo</p><p>WhatsApp: +7 (000) 000-00-00</p></div>
+        <div><p class="eyebrow mb-2">Производство и склад</p>
+          <p>Вологодская область, г. Сокол,<br>Производственный проезд, д. 1</p><p>Пн–Пт, 09:00–18:00 (МСК)</p></div>
+      </div>
+      <p class="text-sm mt-9 pt-4 border-t border-white/25">Демонстрационный сайт. Контакты и адрес условные, цены не являются публичной офертой.</p>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      { area: 40, size: "8 × 5 м", beds: 1, price: 690000, photo: "photo-1449158743715-0a90ebb6d2d8", desc: "Компактный дом для одного или двоих: отдельная спальня и общее пространство для кухни и отдыха." },
+      { area: 60, size: "10 × 6 м", beds: 2, price: 960000, photo: "photo-1510798831971-661eb04b3739", desc: "Две спальни для небольшой семьи. Одну из них можно использовать как кабинет или гостевую." },
+      { area: 80, size: "10 × 8 м", beds: 3, price: 1250000, photo: "photo-1449844908441-8829872d2607", desc: "Семейный формат с тремя спальнями, просторной кухней-гостиной и выделенным техническим помещением." }
+    ];
+
+    function plan(p) {
+      const n = p.beds;
+      const w = 286, x = 17, y = 20, h = 77, step = w / n;
+      let beds = "";
+      for (let i = 0; i < n; i++) {
+        const left = x + i * step;
+        beds += `<rect x="${left}" y="${y}" width="${step}" height="${h}" fill="#e4eadd" stroke="#415849" stroke-width="2"/>
+          <path d="M${left + 10} ${y}h30" stroke="#8bbdc3" stroke-width="4"/>
+          <path d="M${left + 9} ${y+h}h17" stroke="#e4eadd" stroke-width="4"/>
+          <text x="${left+step/2}" y="62">Спальня${n > 1 ? " " + (i+1) : ""}</text>`;
+      }
+      return `<svg viewBox="0 0 320 200" role="img" aria-label="Эскиз плана ${p.area} м²: спален — ${n}, кухня-гостиная, санузел и котельная" xmlns="http://www.w3.org/2000/svg">
+        <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#293b2e">
+          <rect x="17" y="97" width="286" height="85" fill="#f1dfc5" stroke="#415849" stroke-width="2"/>
+          <rect x="188" y="97" width="115" height="42" fill="#dce9e7" stroke="#415849" stroke-width="2"/>
+          <rect x="188" y="139" width="115" height="43" fill="#e6e5de" stroke="#415849" stroke-width="2"/>
+          ${beds}
+          <path d="M188 107v15m0 27v16" stroke="#f1dfc5" stroke-width="4"/>
+          <path d="M45 182h24" stroke="#f1dfc5" stroke-width="4"/>
+          <path d="M98 182h50" stroke="#8bbdc3" stroke-width="4"/>
+          <text x="101" y="145">Кухня-гостиная</text>
+          <text x="245" y="123">Санузел</text><text x="245" y="165">Котельная</text>
+        </g></svg>`;
+    }
+
+    const catalog = document.querySelector("#projects");
+    catalog.innerHTML = projects.map(p => `
+      <article class="project panel" data-area="${p.area}">
+        <div class="viewbar" role="group" aria-label="Вид проекта ${p.area} м²">
+          <button type="button" data-view="facade" aria-pressed="true">Фасад</button>
+          <button type="button" data-view="plan" aria-pressed="false">Схема планировки</button>
+        </div>
+        <div class="visual" data-panel="facade"><img loading="lazy" src="https://images.unsplash.com/${p.photo}?auto=format&fit=crop&w=820&q=85" alt="Загородный дом — пример фасада для проекта ${p.area} м²"></div>
+        <div hidden class="visual" data-panel="plan">${plan(p)}</div>
+        <div class="p-5 flex flex-col flex-1">
+          <p class="eyebrow mb-2">Домокомплект для ПМЖ</p>
+          <h3 class="text-3xl">Шаг ${p.area}</h3>
+          <div class="spec"><span>${p.area} м²</span><span>${p.size}</span><span>${p.beds + 1} комнаты</span></div>
+          <p class="muted mb-5">${p.desc}</p>
+          <div class="mt-auto"><p class="eyebrow">Ориентир за комплект</p><p class="price">${p.price.toLocaleString("ru-RU")} ₽</p></div>
+          <button type="button" class="btn primary mt-4" data-order="${p.area}">Заказать расчёт</button>
+        </div>
+      </article>`).join("");
+
+    catalog.addEventListener("click", event => {
+      const button = event.target.closest("[data-view]");
+      if (!button) return;
+      const card = button.closest(".project");
+      card.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      card.querySelectorAll("[data-panel]").forEach(panel => panel.hidden = panel.dataset.panel !== button.dataset.view);
+    });
+
+    const menu = document.querySelector("#mobile-nav");
+    const toggle = document.querySelector("#menu-toggle");
+    function setMenu(open) {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    toggle.addEventListener("click", () => setMenu(menu.hidden));
+    menu.addEventListener("click", () => setMenu(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    const order = document.querySelector("#order-dialog");
+    const form = document.querySelector("#order-form");
+    const success = document.querySelector("#success");
+    const privacy = document.querySelector("#privacy");
+    function showDialog(dialog) {
+      setMenu(false);
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    }
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-order]");
+      if (!button) return;
+      form.reset();
+      for (const input of form.querySelectorAll("input")) input.setCustomValidity("");
+      form.elements.project.value = button.dataset.order || "40";
+      form.hidden = false;
+      success.hidden = privacy.hidden = true;
+      showDialog(order);
+    });
+    document.querySelector("#map-open").addEventListener("click", () => showDialog(document.querySelector("#map-dialog")));
+    document.querySelectorAll("dialog").forEach(dialog => {
+      dialog.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => dialog.close()));
+      dialog.addEventListener("close", () => document.body.style.overflow = "");
+      dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      });
+    });
+
+    document.querySelector("#privacy-link").addEventListener("click", event => {
+      event.preventDefault();
+      privacy.hidden = !privacy.hidden;
+    });
+
+    form.addEventListener("input", event => event.target.setCustomValidity(""));
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const { client, phone, city, project } = form.elements;
+      const digits = phone.value.replace(/\D/g, "");
+      client.setCustomValidity(client.value.trim() ? "" : "Введите ваше имя.");
+      city.setCustomValidity(city.value.trim() ? "" : "Введите название населённого пункта.");
+      phone.setCustomValidity(/^\+?[\d\s()-]+$/.test(phone.value.trim()) && digits.length >= 10 && digits.length <= 15 ? "" : "Введите телефон с кодом города или страны: от 10 до 15 цифр.");
+      if (!form.reportValidity()) return;
+      document.querySelector("#result").textContent = `Проект: ${project.selectedOptions[0].textContent}. Населённый пункт: ${city.value.trim()}.`;
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+  </script>
+</body>
+</html>
+```
